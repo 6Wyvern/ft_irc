@@ -6,7 +6,7 @@
 /*   By: manualva <manualva@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 15:57:49 by manualva          #+#    #+#             */
-/*   Updated: 2026/11/16 18:37:29 by manualva         ###   ########.fr       */
+/*   Updated: 2026/11/23 17:49:35 by manualva         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,16 +26,14 @@ Server::~Server()
 {
 	for (std::vector<struct pollfd>::iterator it = _pollFds.begin(); it != _pollFds.end(); ++it)
 		close(it->fd);
-
+	_pollFds.clear();
 	for (std::map<int, Client *>::iterator it = _clients.begin(); it != _clients.end(); ++it)
 		delete it->second;
-
+	_clients.clear();
 	for (std::map<std::string, Channel *>::iterator it = _channels.begin(); it != _channels.end(); ++it)
 		delete it->second;
-
 	_channels.clear();
-	_clients.clear();
-	_pollFds.clear();
+	_listenFd = -1;
 }
 
 //Does nothing, just there to interrupt poll()
