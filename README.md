@@ -4,11 +4,11 @@
 
 ## Description
 
-Este proyecto implementa un servidor IRC en C++98. Los clientes se conectan por TCP, se registran con una contraseña, un nickname y un nombre de usuario, y pueden comunicarse entre sí mediante canales o mensajes privados.
+This project implements an IRC server in C++98. Clients connect via TCP, register with a password, a nickname, and a username, and can communicate with each other through channels or private messages.
 
-### ¿Qué es el protocolo RFC 1459?
+### What is the RFC 1459 protocol?
 
-El RFC 1459 describe el protocolo IRC (Internet Relay Chat), un protocolo de texto para la comunicación en tiempo real. Define cómo se conectan clientes y servidores y cómo se representan los comandos, las respuestas y los canales. Este proyecto implementa un subconjunto de sus comandos para gestionar usuarios, canales y mensajes.
+RFC 1459 describes the IRC (Internet Relay Chat) protocol, a text-based protocol for real-time communication. It defines how clients and servers connect and how commands, responses, and channels are represented. This project implements a subset of its commands to manage users, channels, and messages.
 
 ### Estructura del proyecto
 
@@ -16,15 +16,15 @@ El RFC 1459 describe el protocolo IRC (Internet Relay Chat), un protocolo de tex
 ft_irc/
 ├── src/
 │   ├── commands/
-│   │   ├── ChannelCommands.cpp       # TOPIC y MODE
-│   │   ├── MemberCommands.cpp        # JOIN, PART, QUIT, INVITE y KICK
+│   │   ├── ChannelCommands.cpp       # TOPIC and MODE
+│   │   ├── MemberCommands.cpp        # JOIN, PART, QUIT, INVITE and KICK
 │   │   ├── MessageCommands.cpp       # PRIVMSG
-│   │   └── RegistrationCommands.cpp  # PASS, NICK y USER
-│   ├── Channel.cpp                   # Gestión interna de los canales
-│   ├── Client.cpp                    # Cliente conectado
-│   ├── CommandHandler.cpp            # Distribución y gestión de comandos
-│   ├── Message.cpp                   # Parser de mensajes IRC
-│   └── Server.cpp                    # Servidor y conexiones de red
+│   │   └── RegistrationCommands.cpp  # PASS, NICK and USER
+│   ├── Channel.cpp                   # Internal Channel Management
+│   ├── Client.cpp                    # Client Connected
+│   ├── CommandHandler.cpp            # Command Distribution and Management
+│   ├── Message.cpp                   # IRC Message Parser
+│   └── Server.cpp                    # Server and Network Connections
 ├── include/
 │   ├── Channel.hpp
 │   ├── Client.hpp
@@ -36,102 +36,102 @@ ft_irc/
 └── README.md
 ```
 
-## Comandos implementados
+## Implemented Commands
 
-| Comando | Descripción |
+| Command | Description |
 | --- | --- |
-| `PASS <contraseña>` | Envía la contraseña requerida por el servidor. |
-| `NICK <nickname>` | Establece o cambia el nickname (máximo 9 caracteres). |
-| `USER <usuario> 0 * :<nombre real>` | Proporciona el nombre de usuario y el nombre real. |
-| `JOIN <#canal>` | Entra en un canal o lo crea si no existe. Se pueden indicar varios canales separados por comas. |
-| `PART <#canal> [ :<motivo> ]` | Sale de un canal. |
-| `PRIVMSG <usuario o #canal> :<mensaje>` | Envía un mensaje privado a un usuario o a los miembros del canal. |
-| `INVITE <usuario> <#canal>` | Invita a un usuario a un canal. En canales `+i`, solo un operador puede invitar. |
-| `QUIT [ :<motivo> ]` | Desconecta al usuario. |
-| `MODE <#canal> [modos] [parámetros]` | Consulta o cambia los modos del canal. |
-| `TOPIC <#canal> [ :<tema> ]` | Consulta o establece el tema del canal. |
-| `KICK <#canal> <usuario> [ :<motivo> ]` | Expulsa a un usuario del canal (requiere ser operador). |
+| `PASS <password>` | Sends the password required by the server. |
+| `NICK <nickname>` | Sets or changes the nickname (maximum 9 characters). |
+| `USER <username> 0 * :<real name>` | Provides the username and real name. |
+| `JOIN <#channel>` | Joins a channel or creates it if it does not exist. Multiple channels can be specified, separated by commas. |
+| `PART <#channel> [ :<reason> ]` | Leaves a channel. |
+| `PRIVMSG <user or #channel> :<message>` | Sends a private message to a user or to channel members. |
+| `INVITE <user> <#channel>` | Invites a user to a channel. In `+i` channels, only an operator can invite users. |
+| `QUIT [ :<reason> ]` | Logs the user out. |
+| `MODE <#channel> [modes] [parameters]` | Queries or changes the channel modes. |
+| `TOPIC <#channel> [ :<topic> ]` | Queries or sets the channel topic. |
+| `KICK <#channel> <user> [ :<reason> ]` | Kicks a user from the channel (requires operator privileges). |
 
-Los modos de canal disponibles son `+i` (solo por invitación), `+t` (solo operadores pueden cambiar el tema), `+k <contraseña>` (clave para entrar), `+l <límite>` (límite de usuarios) y `+o <usuario>` (otorga estado de operador). Se pueden quitar con `-`, por ejemplo `MODE #general -i`.
+The available channel modes are `+i` (invite-only), `+t` (only operators can change the topic), `+k <password>` (password required to enter), `+l <limit>` (user limit), and `+o <user>` (grants operator status). These can be removed with `-`, for example, `MODE #general -i`.
 
-## Instrucciones
+## Instructions
 
-### Compilar y ejecutar
+### Compile and Run
 
-Desde el directorio del proyecto, compila el servidor:
+From the project directory, compile the server:
 
 ```bash
 make
 ```
 
-Esto genera el ejecutable `ircserv`. Para eliminar los archivos objeto usa `make clean`; para eliminar también el ejecutable usa `make fclean`.
+This generates the `ircserv` executable. To remove the object files, use `make clean`; to also remove the executable, use `make fclean`.
 
-Inicia el servidor indicando un puerto (entre 1 y 65535) y una contraseña no vacía:
-
-```bash
-./ircserv <puerto> <contraseña>
-```
-
-Por ejemplo:
+Start the server by specifying a port (between 1 and 65535) and a non-empty password:
 
 ```bash
-./ircserv 6667 clave-secreta
+./ircserv <port> <password>
 ```
 
-### Conectarse con un cliente
+For example:
 
-Con el servidor en marcha, abre otra terminal y conéctate al mismo equipo y puerto:
+```bash
+./ircserv 6667 secret-key
+```
+
+### Connecting with a Client
+
+With the server running, open another terminal and connect to the same host and port:
 
 ```bash
 nc 127.0.0.1 6667
 ```
 
-Registra el cliente escribiendo estos comandos, uno por línea y sustituyendo los valores de ejemplo:
+Register the client by typing these commands, one per line, and replacing the example values:
 
 ```text
-PASS clave-secreta
+PASS secret-key
 NICK ana
-USER ana 0 * :Ana Ejemplo
+USER ana 0 * :Ana Example
 ```
 
-Cuando se hayan recibido los tres datos correctamente, el servidor responderá con el mensaje de bienvenida numérico `001`.
+Once all three pieces of information have been received correctly, the server will respond with the numeric welcome message `001`.
 
-### Ejemplos de uso
+### Examples of Use
 
 ```text
 JOIN #general
-TOPIC #general :Conversación del equipo
-PRIVMSG #general :Hola a todos
-PRIVMSG ana :Hola, Ana
+TOPIC #general :Team conversation
+PRIVMSG #general :Hello everyone
+PRIVMSG ana :Hello, Ana
 ```
 
-El usuario que crea un canal se convierte en operador. Por ejemplo, puede establecer una clave y un límite de usuarios así:
+The user who creates a channel becomes the operator. For example, they can set a passphrase and a user limit as follows:
 
 ```text
-MODE #general +k clave-del-canal
+MODE #general +k channel-passphrase
 MODE #general +l 10
 ```
 
-Para unirse a ese canal, los demás clientes deben indicar la clave:
+To join that channel, other clients must enter the passphrase:
 
 ```text
-JOIN #general clave-del-canal
+JOIN #general channel-passphrase
 ```
 
-## Recursos
+## Resources
 
 - [RFC 1459](https://www.rfc-editor.org/info/rfc1459/)
-- Cliente IRC gráfico: [HexChat](https://hexchat.github.io/)
+- Graphical IRC client: [HexChat](https://hexchat.github.io/)
 
-### Comprobación con Valgrind
+### Checking with Valgrind
 
-El Makefile compila con símbolos de depuración (`-g3`). Para comprobar pérdidas de memoria y descriptores abiertos, ejecuta:
+The Makefile compiles with debug symbols (`-g3`). To check for memory leaks and open file descriptors, run:
 
 ```bash
-valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --track-fds=yes ./ircserv 6667 clave-secreta
+valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --track-fds=yes ./ircserv 6667 secret-key
 ```
 
-- `--leak-check=full` muestra el detalle de los bloques de memoria perdidos.
-- `--show-leak-kinds=all` incluye todas las categorías de memoria.
-- `--track-origins=yes` ayuda a localizar el origen de valores no inicializados.
-- `--track-fds=yes` informa de los descriptores que permanecen abiertos al finalizar.
+- `--leak-check=full` displays details about leaked memory blocks.
+- `--show-leak-kinds=all` includes all memory leak categories.
+- `--track-origins=yes` helps locate the source of uninitialized values.
+- `--track-fds=yes` reports file descriptors that remain open at program termination.
