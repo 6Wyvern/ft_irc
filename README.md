@@ -10,7 +10,7 @@ This project implements an IRC server in C++98. Clients connect via TCP, registe
 
 RFC 1459 describes the IRC (Internet Relay Chat) protocol, a text-based protocol for real-time communication. It defines how clients and servers connect and how commands, responses, and channels are represented. This project implements a subset of its commands to manage users, channels, and messages.
 
-### Estructura del proyecto
+### Project Structure
 
 ```text
 ft_irc/
